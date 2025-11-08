@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quản lý sản phẩm</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 40px;
+        background: #fafafa;
+      }
+      input {
+        padding: 8px;
+        margin-right: 8px;
+      }
+      button {
+        padding: 8px 12px;
+        background: #007bff;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #product-tab {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: auto;
+      }
+      #product-tab.active {
+        display: flex;
+      }
+      .product-tab-content {
+        background: #fff;
+        padding: 25px;
+        width: 500px;
+        border-radius: 8px;
+        position: absolute;
+        right: 50%;
+        top: 50%;
+        transform: translate(50%, -50%);
+      }
+      .close {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+
+      ul {
+        margin-top: 20px;
+        padding: 0;
+        list-style: none;
+        max-width: 400px;
+      }
+      li {
+        background: white;
+        margin-bottom: 8px;
+        padding: 10px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      }
+      li.purchased {
+        background: #d1ffd1;
+        text-decoration: line-through;
+      }
+      .actions button {
+        margin-left: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="open-product">Danh sách sản phẩm</button>
+
+    <div id="product-tab">
+      <div class="product-tab-content">
+        <span class="close">&times;</span>
+        <h2>🛒 Danh sách sản phẩm</h2>
+
+        <div>
+          <input id="product-name" type="text" placeholder="Tên sản phẩm" />
+          <input id="product-price" type="number" placeholder="Giá (VND)" />
+          <button id="add-btn">Thêm</button>
+        </div>
+
+        <div style="margin-top: 15px">
+          <input id="search" type="text" placeholder="Tìm kiếm sản phẩm..." />
+          <button id="search-btn">Tìm kiếm</button>
+        </div>
+
+        <ul id="product-list"></ul>
+      </div>
+    </div>
+  </body>
+</html>
+
+<script src="./index.js"></script>
